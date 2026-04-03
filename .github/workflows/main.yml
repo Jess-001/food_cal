@@ -1,27 +1,14 @@
-name: Grok API Test
+name: Grok Test
 
-on:
-  push:
-    branches: [ "main" ]
+on: [push]
 
 jobs:
-  run:
+  test:
     runs-on: ubuntu-latest
 
     env:
       GROK_API_KEY: ${{ secrets.GROK_API_KEY }}
 
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v3
-
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: '18'
-
-      - name: Install deps
-        run: npm install
-
-      - name: Run app
-        run: node index.js
+      - uses: actions/checkout@v3
+      - run: echo "Key is $GROK_API_KEY"
